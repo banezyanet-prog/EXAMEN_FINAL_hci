@@ -1,0 +1,120 @@
+{
+  "app": "Conecta Salud",
+  "distritos_lima": [
+    "Ancón",
+    "Ate",
+    "Barranco",
+    "Breña",
+    "Carabayllo",
+    "Chaclacayo",
+    "Chorrillos",
+    "Cieneguilla",
+    "Comas",
+    "El Agustino",
+    "Independencia",
+    "Jesús María",
+    "La Molina",
+    "La Victoria",
+    "Lima Cercado",
+    "Lince",
+    "Los Olivos",
+    "Lurigancho-Chosica",
+    "Lurín",
+    "Magdalena del Mar",
+    "Miraflores",
+    "Pachacámac",
+    "Pucusana",
+    "Pueblo Libre",
+    "Puente Piedra",
+    "Punta Hermosa",
+    "Punta Negra",
+    "Rímac",
+    "San Bartolo",
+    "San Borja",
+    "San Isidro",
+    "San Juan de Lurigancho",
+    "San Juan de Miraflores",
+    "San Luis",
+    "San Martín de Porres",
+    "San Miguel",
+    "Santa Anita",
+    "Santa María del Mar",
+    "Santa Rosa",
+    "Santiago de Surco",
+    "Surquillo",
+    "Villa El Salvador",
+    "Villa María del Triunfo"
+  ],
+  "reservas_disponibles": [
+    {
+      "id": 1,
+      "costo": 65,
+      "ubicacion": "San Miguel",
+      "disponibilidad": "4:30 pm",
+      "doctor": "Erik"
+    },
+    {
+      "id": 2,
+      "costo": 78,
+      "ubicacion": "San Miguel",
+      "disponibilidad": "8:00 am",
+      "doctor": "Clara"
+    },
+    {
+      "id": 3,
+      "costo": 79,
+      "ubicacion": "Breña",
+      "disponibilidad": "7:30 pm",
+      "doctor": "Teo"
+    },
+    {
+      "id": 4,
+      "costo": 110,
+      "ubicacion": "San Isidro",
+      "disponibilidad": "8:30 am",
+      "doctor": "Fidel"
+    },
+    {
+      "id": 5,
+      "costo": 70,
+      "ubicacion": "Miraflores",
+      "disponibilidad": "10:00 am",
+      "doctor": "Sofía"
+    },
+    {
+      "id": 6,
+      "costo": 68,
+      "ubicacion": "Los Olivos",
+      "disponibilidad": "5:15 pm",
+      "doctor": "Mateo"
+    },
+    {
+      "id": 7,
+      "costo": 85,
+      "ubicacion": "Santiago de Surco",
+      "disponibilidad": "6:30 pm",
+      "doctor": "Valeria"
+    },
+    {
+      "id": 8,
+      "costo": 60,
+      "ubicacion": "San Juan de Lurigancho",
+      "disponibilidad": "9:00 am",
+      "doctor": "Luis"
+    },
+    {
+      "id": 9,
+      "costo": 75,
+      "ubicacion": "Jesús María",
+      "disponibilidad": "3:45 pm",
+      "doctor": "Camila"
+    },
+    {
+      "id": 10,
+      "costo": 82,
+      "ubicacion": "San Borja",
+      "disponibilidad": "11:30 am",
+      "doctor": "Andrés"
+    }
+  ]
+}

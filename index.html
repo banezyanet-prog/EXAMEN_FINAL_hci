@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conecta Salud — Portal Pacientes y Portal Doctor</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/logo-conecta-salud.svg">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header class="top-control-bar">
+        <div class="role-selector-group" role="tablist" aria-label="Selector de Portal por Rol">
+            <span class="role-group-label">MODO DE VISTA:</span>
+            <button class="role-switch-btn active" id="role-btn-patient" onclick="switchPortalRole('patient')">
+                <span class="role-dot patient"></span> Portal Pacientes
+            </button>
+            <button class="role-switch-btn" id="role-btn-doctor" onclick="switchPortalRole('doctor')">
+                <span class="role-dot doctor"></span> Portal Doctor
+            </button>
+        </div>
+
+        <nav class="screen-switcher" id="patient-subtabs" aria-label="Vistas de Paciente">
+            <button class="screen-tab active" data-target="screen-1" onclick="switchScreen('screen-1')">
+                <span class="tab-num">1</span> Mis reservas (Yanet B.)
+            </button>
+            <button class="screen-tab" data-target="screen-3" onclick="switchScreen('screen-3')">
+                <span class="tab-num">3</span> Explorar y Filtrar (Kiara B.)
+            </button>
+        </nav>
+
+        <nav class="screen-switcher hidden" id="doctor-subtabs" aria-label="Vistas de Doctor">
+            <button class="screen-tab active" data-target="screen-2" onclick="switchScreen('screen-2')">
+                <span class="tab-num">2</span> Mi Perfil Médico (DR. Erik B.)
+            </button>
+        </nav>
+
+        <div class="palette-pill" title="Distribución cromática del sistema">
+            <span class="dot-celeste"></span> 60% Celeste
+            <span class="dot-blanco"></span> 30% Blanco
+            <span class="dot-verde"></span> 10% Verde
+        </div>
+    </header>
+
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div>
+                <div class="brand-header">
+                    <img src="assets/img/logo-conecta-salud.svg" alt="Logo Conecta Salud" class="brand-logo-img">
+                    <div>
+                        <span class="brand-name">Conecta Salud</span>
+                        <span class="brand-tagline" id="sidebar-portal-subtitle">Portal de Pacientes</span>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav" id="sidebar-menu-patient" aria-label="Menú principal paciente">
+                    <a href="#mis-reservas" class="nav-item active" id="p-nav-reservas" onclick="handlePatientNav(event, 'reservas')">
+                        <img src="assets/icons/calendar-check.svg" alt="" class="nav-icon">
+                        <span>Mis reservas</span>
+                    </a>
+                    <a href="#horario" class="nav-item" id="p-nav-horario" onclick="handlePatientNav(event, 'horario')">
+                        <img src="assets/icons/clock.svg" alt="" class="nav-icon">
+                        <span>Horario</span>
+                    </a>
+                    <a href="#doctores" class="nav-item" id="p-nav-doctores" onclick="handlePatientNav(event, 'doctores')">
+                        <img src="assets/icons/stethoscope.svg" alt="" class="nav-icon">
+                        <span>Doctores</span>
+                    </a>
+                    <a href="#ubicacion" class="nav-item" id="p-nav-ubicacion" onclick="handlePatientNav(event, 'ubicacion')">
+                        <img src="assets/icons/map-pin.svg" alt="" class="nav-icon">
+                        <span>Ubicación</span>
+                    </a>
+                    <a href="#calendario" class="nav-item" id="p-nav-calendario" onclick="handlePatientNav(event, 'calendario')">
+                        <img src="assets/icons/calendar.svg" alt="" class="nav-icon">
+                        <span>Calendario</span>
+                    </a>
+                </nav>
+
+                <nav class="sidebar-nav hidden" id="sidebar-menu-doctor" aria-label="Menú principal doctor">
+                    <a href="#reservas-doc" class="nav-item" id="d-nav-reservas" onclick="handleDoctorNav(event, 'reservas')">
+                        <img src="assets/icons/calendar-check.svg" alt="" class="nav-icon">
+                        <span>Reservas</span>
+                    </a>
+                    <a href="#horario-doc" class="nav-item" id="d-nav-horario" onclick="handleDoctorNav(event, 'horario')">
+                        <img src="assets/icons/clock.svg" alt="" class="nav-icon">
+                        <span>Horario</span>
+                    </a>
+                    <a href="#doctores-doc" class="nav-item" id="d-nav-doctores" onclick="handleDoctorNav(event, 'doctores')">
+                        <img src="assets/icons/stethoscope.svg" alt="" class="nav-icon">
+                        <span>Doctores</span>
+                    </a>
+                    <a href="#ubicacion-doc" class="nav-item" id="d-nav-ubicacion" onclick="handleDoctorNav(event, 'ubicacion')">
+                        <img src="assets/icons/map-pin.svg" alt="" class="nav-icon">
+                        <span>Ubicación</span>
+                    </a>
+                    <a href="#calendario-doc" class="nav-item" id="d-nav-calendario" onclick="handleDoctorNav(event, 'calendario')">
+                        <img src="assets/icons/calendar.svg" alt="" class="nav-icon">
+                        <span>Calendario</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-pill" id="footer-patient-card">
+                    <img src="assets/img/avatar-yanet.svg" alt="Avatar Paciente" id="patient-avatar-img" class="avatar-img">
+                    <div class="user-meta">
+                        <span class="user-name" id="patient-username">Yanet B.</span>
+                        <span class="user-role" id="patient-userrole">Paciente · Jornada Completa</span>
+                    </div>
+                    <span class="role-mini-badge">Paciente</span>
+                </div>
+
+                <button class="user-profile-pill profile-focused hidden" id="footer-doctor-card" onclick="switchScreen('screen-2')">
+                    <img src="assets/img/doctor-erik.svg" alt="Avatar Doctor" class="avatar-img">
+                    <div class="user-meta">
+                        <span class="user-name">DR. Erik B.</span>
+                        <span class="user-role">Mi Perfil Médico</span>
+                    </div>
+                    <span class="role-mini-badge">Perfil</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <!-- PANTALLA 1: MIS RESERVAS (PACIENTE YANET B.) -->
+            <section id="screen-1" class="screen-view active">
+                <div class="top-header">
+                    <div class="greeting-block">
+                        <span class="context-pill">Vista Paciente · Menú activo: <strong>Mis reservas</strong></span>
+                        <h1>Bienvenida, <span class="highlight-cyan">YANET</span></h1>
+                        <p class="subtitle">Visualiza tu cita programada al iniciar sesión y recibe alertas preventivas.</p>
+                    </div>
+
+                    <div class="header-actions">
+                        <button class="icon-action-btn" onclick="openModal('modal-prevention')" aria-label="Alerta Preventiva">
+                            <img src="assets/icons/sun.svg" alt="" class="action-icon">
+                            <span class="active-indicator-dot"></span>
+                            <span class="tooltip-float">Alertas de Prevención</span>
+                        </button>
+
+                        <button class="icon-action-btn" onclick="openModal('modal-messages')" aria-label="Mensajes">
+                            <img src="assets/icons/mail.svg" alt="" class="action-icon">
+                            <span class="badge-count" id="msg-badge">2</span>
+                            <span class="tooltip-float">Bandeja de Mensajes (2)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="action-toolbar">
+                    <button class="btn-green-cta" onclick="openModal('modal-create-booking')">
+                        <img src="assets/icons/plus-circle.svg" alt="" class="btn-icon-white">
+                        <span>Crear reserva +</span>
+                    </button>
+                </div>
+
+                <div class="white-card">
+                    <div class="card-header-flex">
+                        <div>
+                            <h2>Mis reservas</h2>
+                            <p class="card-desc">Citas médicas registradas en tu cuenta</p>
+                        </div>
+                        <span class="status-pill-green" id="yanet-count-pill">1 Reserva Confirmada</span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table" id="yanet-bookings-table">
+                            <thead>
+                                <tr>
+                                    <th>N°</th>
+                                    <th>Ubicación (Lima)</th>
+                                    <th>Doctor</th>
+                                    <th>Tema</th>
+                                    <th>Comprobante</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="selected-row" onclick="selectReservationRow(1, 'San Miguel', 'Dr. Erik Bazque', 'Dolor de estómago', '3:15', '09/12/2026')">
+                                    <td><strong>1</strong></td>
+                                    <td>San Miguel</td>
+                                    <td><strong>Erik</strong></td>
+                                    <td>Dolor de estómago</td>
+                                    <td>
+                                        <button class="btn-outline-cyan" onclick="event.stopPropagation(); openModal('modal-booking-detail')">
+                                            Ver Pase
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="white-card detail-highlight-card">
+                    <div class="detail-badge">Recordatorio Inmediato al Iniciar Sesión</div>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Reserva</span>
+                            <strong class="detail-value" id="detail-num">Reserva 1</strong>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Hora</span>
+                            <strong class="detail-value text-cyan" id="detail-time">3:15</strong>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Fecha</span>
+                            <strong class="detail-value" id="detail-date">09/12/2026</strong>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Doctor y Sede</span>
+                            <strong class="detail-value" id="detail-doc">Erik · San Miguel</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANTALLA 2: MI PERFIL MÉDICO (SOLO LECTURA PARA EL DOCTOR) -->
+            <section id="screen-2" class="screen-view">
+                <div class="top-header">
+                    <div class="greeting-block">
+                        <span class="context-pill doctor-pill">Vista Doctor · Menú activo: <strong>Mi Perfil (DR. Erik B.)</strong></span>
+                        <h1>Mi perfil</h1>
+                        <p class="subtitle">Panel profesional del médico: especialidad, calificación y reseñas recibidas de pacientes.</p>
+                    </div>
+
+                    <div class="header-actions">
+                        <button class="icon-action-btn" onclick="openModal('modal-messages')" aria-label="Bandeja de mensajes">
+                            <img src="assets/icons/mail.svg" alt="" class="action-icon">
+                            <span class="badge-count">2</span>
+                            <span class="tooltip-float">Bandeja Médica</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="white-card">
+                    <div class="doctor-hero">
+                        <img src="assets/img/doctor-erik.svg" alt="Foto Dr. Erick Bazque Rojas" class="doctor-photo">
+                        <div class="doctor-info">
+                            <div class="doctor-title-row">
+                                <h2>Erick Bazque Rojas</h2>
+                                <span class="role-badge-cyan">Doctor</span>
+                            </div>
+                            <div class="rating-row">
+                                <div class="stars-row" aria-label="Calificación 4.5 de 5 estrellas">
+                                    <img src="assets/icons/star.svg" alt="" class="star-svg">
+                                    <img src="assets/icons/star.svg" alt="" class="star-svg">
+                                    <img src="assets/icons/star.svg" alt="" class="star-svg">
+                                    <img src="assets/icons/star.svg" alt="" class="star-svg">
+                                    <img src="assets/icons/star.svg" alt="" class="star-svg half">
+                                </div>
+                                <strong class="rating-score">4.5</strong>
+                                <span class="rating-count">(Calificación promedio)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="expandable-section">
+                        <button class="section-toggle-btn" aria-expanded="true" onclick="toggleSection(this, 'doc-bio-content')">
+                            <span><strong class="plus-symbol">+</strong> Más información</span>
+                            <span class="toggle-state">Ocultar / Mostrar</span>
+                        </button>
+                        <div id="doc-bio-content" class="section-body open">
+                            <p class="bio-text">
+                                Soy <strong>Erik</strong>, especialista en <strong>cirugía y médico general</strong>. Estudié medicina en la <strong>UPC</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="expandable-section">
+                        <button class="section-toggle-btn" aria-expanded="true" onclick="toggleSection(this, 'doc-comments-content')">
+                            <span><strong class="plus-symbol">+</strong> Comentarios</span>
+                            <span class="toggle-state">Ocultar / Mostrar</span>
+                        </button>
+                        <div id="doc-comments-content" class="section-body open">
+                            <div class="comments-grid" id="doctor-comments-list">
+                                <article class="comment-card">
+                                    <div class="comment-header">
+                                        <img src="assets/img/avatar-yanet.svg" alt="Avatar de Yanet" class="comment-avatar-img">
+                                        <div>
+                                            <h4>Yanet</h4>
+                                            <span class="comment-date">Paciente verificado</span>
+                                        </div>
+                                        <span class="comment-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+                                    </div>
+                                    <p class="comment-body">"El doctor me ayudó mucho"</p>
+                                </article>
+
+                                <article class="comment-card">
+                                    <div class="comment-header">
+                                        <img src="assets/img/avatar-kiara.svg" alt="Avatar de Kiara" class="comment-avatar-img">
+                                        <div>
+                                            <h4>Kiara</h4>
+                                            <span class="comment-date">Paciente verificado</span>
+                                        </div>
+                                        <span class="comment-stars" aria-label="5 de 5 estrellas">★★★★★</span>
+                                    </div>
+                                    <p class="comment-body">"El doctor me salvó la vida"</p>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANTALLA 3: EXPLORAR Y FILTRAR (PACIENTE KIARA B. + OPCIÓN DE DEJAR RESEÑA AL DOCTOR) -->
+            <section id="screen-3" class="screen-view">
+                <div class="top-header">
+                    <div class="greeting-block">
+                        <span class="context-pill">Vista Paciente · Menú activo: <strong>Mis reservas (Explorar y Filtrar)</strong></span>
+                        <h1>¡Aún no tienes reserva!</h1>
+                        <p class="subtitle highlight-sub">AQUÍ HAY ALGUNOS PARA TI ♡</p>
+                    </div>
+                </div>
+
+                <div class="action-toolbar space-between">
+                    <div class="toolbar-left-group">
+                        <button class="btn-green-cta" onclick="openModal('modal-create-booking')">
+                            <img src="assets/icons/plus-circle.svg" alt="" class="btn-icon-white">
+                            <span>Crear reserva +</span>
+                        </button>
+
+                        <button class="btn-outline-cyan btn-review-patient" onclick="openModal('modal-add-review')">
+                            <span>★ Calificar a un doctor</span>
+                        </button>
+                    </div>
+
+                    <div class="filter-popover-wrapper">
+                        <button class="btn-filter-trigger" onclick="toggleFilterPopover()">
+                            <img src="assets/icons/filter.svg" alt="" class="nav-icon">
+                            <span>Filtros</span>
+                            <span class="active-indicator-dot"></span>
+                        </button>
+
+                        <div class="filter-popover" id="filter-popover">
+                            <div class="popover-header">
+                                <strong>FILTRA POR:</strong>
+                                <button class="close-mini" aria-label="Cerrar filtros" onclick="toggleFilterPopover()">&times;</button>
+                            </div>
+                            <div class="filter-group">
+                                <label class="filter-label" for="filter-cost-sort">Costo (Menor a mayor precio)</label>
+                                <select id="filter-cost-sort" class="filter-select" onchange="applyAvailableFilters()">
+                                    <option value="asc">Menor a mayor precio</option>
+                                    <option value="desc">Mayor a menor precio</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label class="filter-label" for="filter-location">Ubicación (Distritos de Lima)</label>
+                                <select id="filter-location" class="filter-select" onchange="applyAvailableFilters()">
+                                    <option value="all">Todos los distritos de Lima (43)</option>
+                                </select>
+                            </div>
+                            <button class="btn-reset-filter" onclick="resetAvailableFilters()">Restablecer filtros</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="white-card">
+                    <div class="card-header-flex">
+                        <div>
+                            <h2>Reservas Disponibles</h2>
+                            <p class="card-desc">Filtra por costo y por cualquier distrito de Lima Metropolitana</p>
+                        </div>
+                        <span class="filter-status-text" id="active-filter-badge">Orden: Menor a mayor costo · Todos los distritos</span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>N°</th>
+                                    <th>Costo</th>
+                                    <th>Ubicación (Lima)</th>
+                                    <th>Disponibilidad</th>
+                                    <th>Doctor</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="available-bookings-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL: CREAR RESERVA (PACIENTE) -->
+    <div class="modal-backdrop" id="modal-create-booking" role="dialog" aria-modal="true" aria-labelledby="modal-booking-title">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-role-badge">Portal Pacientes · Nueva Cita</span>
+                    <h3 id="modal-booking-title">Crear Nueva Reserva</h3>
+                </div>
+                <button class="modal-close" aria-label="Cerrar ventana" onclick="closeModal('modal-create-booking')">&times;</button>
+            </div>
+            <form onsubmit="submitNewBooking(event)">
+                <div class="form-group">
+                    <label for="booking-doc">Doctor</label>
+                    <select id="booking-doc" required>
+                        <option value="Erik">Dr. Erik Bazque (Cirugía / Medicina General)</option>
+                        <option value="Clara">Dra. Clara Mendoza (Medicina Interna)</option>
+                        <option value="Teo">Dr. Teo Paredes (Gastroenterología)</option>
+                        <option value="Fidel">Dr. Fidel Castro (Cardiología)</option>
+                        <option value="Sofía">Dra. Sofía Morales (Dermatología)</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="booking-loc">Ubicación (Distrito de Lima)</label>
+                        <select id="booking-loc" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="booking-time">Hora disponible</label>
+                        <select id="booking-time" required>
+                            <option value="4:30 pm">4:30 pm</option>
+                            <option value="8:00 am">8:00 am</option>
+                            <option value="7:30 pm">7:30 pm</option>
+                            <option value="8:30 am">8:30 am</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="booking-topic">Tema de consulta</label>
+                    <input type="text" id="booking-topic" placeholder="Ej. Control preventivo, dolor de estómago..." required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal('modal-create-booking')">Cancelar</button>
+                    <button type="submit" class="btn-green-cta">Guardar Reserva</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: CALIFICAR DOCTOR (EXCLUSIVO DEL PACIENTE) -->
+    <div class="modal-backdrop" id="modal-add-review" role="dialog" aria-modal="true" aria-labelledby="modal-review-title">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-role-badge">Portal Pacientes · Reseña Médica</span>
+                    <h3 id="modal-review-title">Calificar al Dr. Erick Bazque Rojas</h3>
+                </div>
+                <button class="modal-close" aria-label="Cerrar ventana" onclick="closeModal('modal-add-review')">&times;</button>
+            </div>
+            <form onsubmit="submitDoctorReview(event)">
+                <div class="form-group">
+                    <label for="rev-author">Tu nombre (Paciente)</label>
+                    <input type="text" id="rev-author" value="Kiara B." required>
+                </div>
+                <div class="form-group">
+                    <label for="rev-text">Tu experiencia de atención</label>
+                    <textarea id="rev-text" rows="3" required>Muy amable y puntual, me explicó todo con claridad.</textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal('modal-add-review')">Cancelar</button>
+                    <button type="submit" class="btn-green-cta">Enviar Comentario</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: MENSAJES -->
+    <div class="modal-backdrop" id="modal-messages" role="dialog" aria-modal="true" aria-labelledby="modal-msg-title">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-role-badge">Notificaciones y Mensajes</span>
+                    <h3 id="modal-msg-title">Bandeja de Mensajes (2)</h3>
+                </div>
+                <button class="modal-close" aria-label="Cerrar ventana" onclick="closeModal('modal-messages')">&times;</button>
+            </div>
+            <div class="message-list">
+                <div class="message-item">
+                    <div class="msg-content">
+                        <div class="msg-top">
+                            <strong>Recordatorio de Cita · Dr. Erik</strong>
+                            <span>Hoy</span>
+                        </div>
+                        <p>Cita programada a las <strong>3:15</strong> en <strong>San Miguel</strong> (Tema: Dolor de estómago).</p>
+                    </div>
+                </div>
+                <div class="message-item green-border">
+                    <div class="msg-content">
+                        <div class="msg-top">
+                            <strong>Mensaje Preventivo · Conecta Salud</strong>
+                            <span>Hace 1 hora</span>
+                        </div>
+                        <p>Mantén horarios regulares de comida e hidratación durante tu jornada laboral.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-green-cta" onclick="markMessagesRead()">Marcar como leídos</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: PREVENCIÓN -->
+    <div class="modal-backdrop" id="modal-prevention" role="dialog" aria-modal="true" aria-labelledby="modal-prev-title">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-role-badge">Cuidado Preventivo</span>
+                    <h3 id="modal-prev-title">Recomendaciones Preventivas</h3>
+                </div>
+                <button class="modal-close" aria-label="Cerrar ventana" onclick="closeModal('modal-prevention')">&times;</button>
+            </div>
+            <div class="ticket-summary">
+                <p><strong>1.</strong> Llega 10 minutos antes a tu cita de las <strong>3:15 PM</strong>.</p>
+                <p><strong>2.</strong> Evita comidas pesadas 2 horas antes de tu consulta gastrointestinal.</p>
+                <p><strong>3.</strong> Activa tus recordatorios en el menú <em>Calendario</em>.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-green-cta" onclick="closeModal('modal-prevention')">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: COMPROBANTE -->
+    <div class="modal-backdrop" id="modal-booking-detail" role="dialog" aria-modal="true" aria-labelledby="modal-ticket-title">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-role-badge">Comprobante de Atención</span>
+                    <h3 id="modal-ticket-title">Ticket de Reserva #1</h3>
+                </div>
+                <button class="modal-close" aria-label="Cerrar ventana" onclick="closeModal('modal-booking-detail')">&times;</button>
+            </div>
+            <div class="ticket-summary">
+                <p><strong>Paciente:</strong> Yanet B.</p>
+                <p><strong>Ubicación:</strong> San Miguel, Lima</p>
+                <p><strong>Doctor:</strong> Dr. Erick Bazque Rojas</p>
+                <p><strong>Tema:</strong> Dolor de estómago</p>
+                <p><strong>Hora y Fecha:</strong> 3:15 · 09/12/2026</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-green-cta" onclick="closeModal('modal-booking-detail')">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: DISTRITOS DE LIMA -->
+    <div class="modal-backdrop" id="modal-lima-locations" role="dialog" aria-modal="true" aria-labelledby="modal-lima-title">
+        <div class="modal-box modal-lg">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-role-badge">Cobertura Lima Metropolitana · 43 Distritos</span>
+                    <h3 id="modal-lima-title">Ubicaciones Disponibles en Lima</h3>
+                </div>
+                <button class="modal-close" aria-label="Cerrar ventana" onclick="closeModal('modal-lima-locations')">&times;</button>
+            </div>
+            <p class="modal-desc-text">Selecciona cualquier distrito de Lima para filtrar las citas médicas disponibles en esa zona:</p>
+            <input type="text" id="lima-search-input" class="search-district-input" aria-label="Buscar distrito de Lima" placeholder="Buscar distrito de Lima (ej. San Miguel, Miraflores, Surco, Comas...)" oninput="filterDistrictPills()">
+            <div class="lima-districts-grid" id="lima-districts-grid"></div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('modal-lima-locations')">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
